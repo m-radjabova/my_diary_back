@@ -17,21 +17,9 @@ def sql_enum(enum_cls: type[Enum], name: str) -> SAEnum:
     )
 
 
-class UserRole(str, Enum):
-    ADMIN = "admin"
-    BARBER = "barber"
-    USER = "user"
-
-
-class BarberApplicationStatus(str, Enum):
-    PENDING = "pending"
-    APPROVED = "approved"
-    REJECTED = "rejected"
-
-
-class BookingStatus(str, Enum):
-    PENDING = "pending"
-    CONFIRMED = "confirmed"
-    BLOCKED = "blocked"
+class DoramaStatus(str, Enum):
+    WATCHING = "watching"
     COMPLETED = "completed"
-    CANCELLED = "cancelled"
+    PLAN_TO_WATCH = "plan_to_watch"
+    ON_HOLD = "on_hold"
+    DROPPED = "dropped"

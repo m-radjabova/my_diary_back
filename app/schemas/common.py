@@ -1,6 +1,5 @@
 from datetime import datetime
 import re
-from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
 from email_validator import EmailNotValidError, validate_email
@@ -11,7 +10,7 @@ class ORMModel(BaseModel):
 
 
 class TimestampedSchema(ORMModel):
-    id: UUID
+    id: int
     created_at: datetime
     updated_at: datetime
 

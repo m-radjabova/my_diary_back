@@ -1,12 +1,15 @@
-from app.schemas.auth import LoginSchema, RefreshSchema, TokenResponse
-from app.schemas.user import BarberCreate, BarberUpdate, ChangePasswordSchema, UserOut, UserUpdate
+from app.schemas.auth import LoginSchema, RefreshSchema, RegisterSchema, TokenResponse
+from app.schemas.dorama import DoramaCreate, DoramaOut, DoramaUpdate
+from app.schemas.user import PasswordChangeSchema, UserOut, UserUpdate
 
 __all__ = [
-    "BarberCreate",
-    "BarberUpdate",
-    "ChangePasswordSchema",
+    "DoramaCreate",
+    "DoramaOut",
+    "DoramaUpdate",
     "LoginSchema",
+    "PasswordChangeSchema",
     "RefreshSchema",
+    "RegisterSchema",
     "TokenResponse",
     "UserOut",
     "UserUpdate",
