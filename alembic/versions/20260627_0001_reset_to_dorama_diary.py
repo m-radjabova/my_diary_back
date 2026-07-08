@@ -65,7 +65,6 @@ def upgrade() -> None:
         sa.Column("status", dorama_status_enum, nullable=False),
         sa.Column("rating", sa.Float(), nullable=True),
         sa.Column("note", sa.Text(), nullable=True),
-        sa.Column("watched_count", sa.Integer(), nullable=False, server_default="0"),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
         sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),

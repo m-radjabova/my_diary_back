@@ -1,4 +1,5 @@
 from fastapi import HTTPException, status
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -30,6 +31,12 @@ class BaseService:
         except IntegrityError as exc:
             self.db.rollback()
             raise self.bad_request(self._get_constraint_message(exc)) from exc
+        except OperationalError as exc:
+            self.db.rollback()
+            raise ServiceError(
+                status.HTTP_503_SERVICE_UNAVAILABLE,
+                "Database bilan ulanish uzildi. Iltimos, qayta urinib ko'ring.",
+            ) from exc
 
     def refresh(self, instance):
         self.db.refresh(instance)

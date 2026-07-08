@@ -3,6 +3,7 @@ import os
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
+from sqlalchemy.pool import NullPool
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 load_dotenv(override=True)
@@ -37,7 +38,19 @@ class Base(DeclarativeBase):
     pass
 
 
-engine = create_engine(get_database_url(), pool_pre_ping=True)
+database_url = get_database_url()
+engine_kwargs = {
+    "pool_pre_ping": True,
+}
+
+# Neon connections can be dropped by the platform after idle periods.
+# Using NullPool avoids handing out stale pooled connections between requests.
+if "neon.tech" in database_url:
+    engine_kwargs["poolclass"] = NullPool
+else:
+    engine_kwargs["pool_recycle"] = 1800
+
+engine = create_engine(database_url, **engine_kwargs)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, expire_on_commit=False)
 
 
